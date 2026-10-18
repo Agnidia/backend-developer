@@ -2,7 +2,7 @@
   "name": "backend-developer",
   "owner": {
     "name": "Agnidia",
-    "email": "support@igrsoft.com"
+    "email": "support@agnidia.com"
   },
   "metadata": {
     "description": "Web/service back-end toolkit with specialized agents for Node/TypeScript, Go, JVM (Spring), Python web, plus API design, databases, and event-driven architecture.",
