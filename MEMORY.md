@@ -4,10 +4,10 @@
 
 | Field | Value |
 |-------|-------|
-| Plugin version | 1.5.0 |
-| corpflow compatibility | v4.0.13 |
-| Claude Code min required | 2.1.169 |
-| Last updated | 2026-08-31 |
+| Plugin version | 1.6.0 |
+| corpflow compatibility | v4.2.1 |
+| Claude Code min required | 2.1.357 |
+| Last updated | 2026-12-23 |
 
 Version strings move together (plugin.json, marketplace.json metadata, README
 header, CHANGELOG.md, this table) per the corpflow `/cc-update` convention.
@@ -102,6 +102,10 @@ Deliberately **not** implemented here:
   rather than the memory-safety CWE Top 25 that anchors system-developer.
 
 ## Version History
+
+### 1.6.0 — 2026-12-23 Claude Code 2.1.357 and corpflow 4.2.1
+
+Minimum Claude Code 2.1.357, enforced by `engines`. `CORPFLOW.md` gains the required `tests_executed`, body anchors, tree hash, denied reads and `model` overrides, and the raise-only sweep class. A backgrounded call is a handle, not a result. **Why a MINOR**: the enforced minimum changes who can load the plugin.
 
 ### 1.5.0 — 2026-08-31 Twelve-Factor Runtime Contract
 

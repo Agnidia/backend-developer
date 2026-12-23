@@ -251,7 +251,7 @@ Exact flag spellings vary across tool releases — verify against your toolchain
 <!-- from be-performance-engineer; --queries -->
 | Statement | Mean | Plan diagnosis | Fix |
 |-----------|-----:|----------------|-----|
-| SELECT … FROM orders WHERE user_id=$1 | 210 ms | Seq Scan, no index | add index on orders(user_id) |
+| SELECT … FROM orders WHERE user_id=? | 210 ms | Seq Scan, no index | add index on orders(user_id) |
 | N+1 on order.items | 1.2 s total | 1 + N selects | eager-load via join / dataloader |
 
 ### Ranked Fix Plan

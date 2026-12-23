@@ -35,8 +35,8 @@ Never interpolate untrusted data into a query string or hand it to a shell. Pass
 
 | Stack | Banned | Required |
 |-------|--------|----------|
-| Node/TS | template-string SQL (`` `... ${id}` ``), `knex.raw` with interpolation, `child_process.exec(cmd)` / `spawn(..., {shell:true})`, `$where`/`$function` Mongo operators on input | `pg` parameterized (`$1`), Prisma/Drizzle/TypeORM query builders or tagged `sql\`\``, `execFile`/`spawn` with an argv array and `shell:false` |
-| Go | `fmt.Sprintf` into `db.Query(...)`, `exec.Command("sh","-c",str)` | `database/sql` placeholders (`?` / `$1`) or GORM with bound args; `exec.Command(name, arg1, arg2)` arg vector — never a shell |
+| Node/TS | template-string SQL (`` `... ${id}` ``), `knex.raw` with interpolation, `child_process.exec(cmd)` / `spawn(..., {shell:true})`, `$where`/`$function` Mongo operators on input | driver placeholders (`?` in `mysql2`, numbered in `pg`), Prisma/Drizzle/TypeORM query builders or tagged `sql\`\``, `execFile`/`spawn` with an argv array and `shell:false` |
+| Go | `fmt.Sprintf` into `db.Query(...)`, `exec.Command("sh","-c",str)` | `database/sql` placeholders (`?`, or numbered on PostgreSQL) or GORM with bound args; `exec.Command(name, arg1, arg2)` arg vector — never a shell |
 | JVM (Java/Kotlin) | `Statement` + string concat, JPQL/HQL string building, `Runtime.exec(String)` | `PreparedStatement` with `?`, JPA/Hibernate named/positional params, Spring Data derived queries; `ProcessBuilder(List<String>)` |
 | Python | f-string/`%`/`+` into `cursor.execute(...)`, `sqlalchemy.text` with interpolation, `subprocess.run(..., shell=True)`, `os.system` | `cursor.execute(sql, params)` with `%s`/`:name` placeholders, SQLAlchemy bound params / ORM expressions; `subprocess.run([...], shell=False)` |
 | Ruby | `where("name = '#{x}'")`, `find_by_sql` with interpolation, backticks/`system(str)` on input | `where("name = ?", x)` / hash conditions, `sanitize_sql_array`; `system([...])` argv form or `Open3` with an array |
@@ -45,14 +45,14 @@ Never interpolate untrusted data into a query string or hand it to a shell. Pass
 
 ```ts
 // DO — bound parameter, driver escapes nothing because it never sees SQL syntax
-await pool.query("SELECT * FROM orders WHERE id = $1 AND tenant_id = $2", [id, tenantId]);
+await pool.query("SELECT * FROM orders WHERE id = ? AND tenant_id = ?", [id, tenantId]);
 // DON'T — string-built SQL; `id` can inject
 await pool.query(`SELECT * FROM orders WHERE id = ${id}`); // SQL injection
 ```
 
 ```go
 // DO — placeholder; never Sprintf into the query
-row := db.QueryRow("SELECT email FROM users WHERE id = $1", userID)
+row := db.QueryRow("SELECT email FROM users WHERE id = ?", userID)
 // DON'T
 db.QueryRow(fmt.Sprintf("SELECT email FROM users WHERE id = %s", userID)) // injection
 ```

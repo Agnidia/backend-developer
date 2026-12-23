@@ -26,6 +26,11 @@ if scripts/validate.sh; then :; else note_fail validate; fi
 echo "== desc-lint =="
 if scripts/desc-lint.sh --self-test && scripts/desc-lint.sh; then :; else note_fail desc-lint; fi
 
+# Literal argument-token lint — FATAL: `$0`–`$9` in a skill or command body can be
+# replaced with the caller's arguments.
+echo "== arg-token-lint =="
+if scripts/arg-token-lint.sh --self-test && scripts/arg-token-lint.sh; then :; else note_fail arg-token-lint; fi
+
 # (c) section-length lint — WARN-ONLY: pre-existing prose-debt baseline. Never
 #     fails the aggregate; surface the count so the burn-down stays visible.
 echo "== section-lint (warn-only) =="
