@@ -28,7 +28,8 @@ You MUST follow these rules exactly. Violating any of them is a failure.
 4. **Tee every phase to the log.** Each install/build/test command pipes through `tee -a` to `.context/logs/build-<timestamp>.log`. The log is the single source of truth for triage; do not rely on terminal scrollback.
 5. **On failure, classify before delegating.** Parse the first error from the log, classify it as install / build / unit-test / integration-test, then delegate ONLY to the matching stack developer with the excerpt — never the whole log, never a second agent "just in case."
 6. **Tool-missing never hard-fails.** If the required toolchain binary (or the Docker daemon for `--integration`) is absent, print the install hint, skip that phase or stack, and continue to the next eligible one in the priority order. Report what was skipped.
-7. **Never enter plan mode.** This command IS the procedure — execute it.
+7. **A handle is not a result.** A long build or test call can move to the background and return a task ID with partial or empty output. Wait for its completion notice before you start the next phase, and never count or report from the partial output.
+8. **Never enter plan mode.** This command IS the procedure — execute it.
 
 ## Usage
 
@@ -209,7 +210,7 @@ Never hard-fail on a missing tool — skip and report.
 |-------|--------|-------|
 | Install | ✅ / ❌ / ⏭ skipped | {lockfile path used, or fallback reason} |
 | Build | ✅ / ❌ / N/A | {no build step / errors} |
-| Unit Test | ✅ / ❌ / ⏭ | {N passed, M failed, or "--no-test"} |
+| Unit Test | ✅ / ❌ / ⏭ | {N passed, M failed — "{the runner's tally line, verbatim}", or "--no-test"} |
 | Integration Test | ✅ / ❌ / N/A / ⏭ | {Testcontainers result, "no Docker daemon", or "not requested"} |
 
 **Result:** PASS / FAIL ({failing stage})

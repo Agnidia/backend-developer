@@ -81,9 +81,9 @@ business change, then a relay polls the table and publishes.
 ```sql
 -- Same transaction as the business write
 BEGIN;
-  UPDATE orders SET status = 'PLACED' WHERE id = $1;
+  UPDATE orders SET status = 'PLACED' WHERE id = :order_id;
   INSERT INTO outbox (id, aggregate_id, type, payload, created_at)
-  VALUES (gen_random_uuid(), $1, 'OrderPlaced', $2, now());
+  VALUES (gen_random_uuid(), :order_id, 'OrderPlaced', :payload, now());
 COMMIT;
 -- A separate relay process reads unpublished outbox rows, publishes to the
 -- broker, then marks them published (or deletes). At-least-once by design.
@@ -104,8 +104,7 @@ func (r *Relay) tick(ctx context.Context) error {
         if err := r.broker.Publish(ctx, ev.Type, ev.ID, ev.Payload); err != nil {
             return err // leave unpublished; retried next tick (duplicates OK downstream)
         }
-        _, _ = r.db.ExecContext(ctx,
-            `UPDATE outbox SET published_at = now() WHERE id = $1`, ev.ID)
+        _ = r.markPublished(ctx, ev.ID) // UPDATE outbox SET published_at = now(), id as a bound parameter
     }
     return rows.Err()
 }

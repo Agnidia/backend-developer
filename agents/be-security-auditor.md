@@ -18,7 +18,7 @@ Inherits `_base/backend-agent.md` (Constraints, Tool Priority, Delegation Routin
 
 Default frontmatter: `model: sonnet`, `effort: high`. Sonnet suffices for standard authorization, injection, secrets, and dependency-CVE reviews.
 
-For **deep threat modeling** (data-flow audits across service/trust boundaries, attack-tree construction over multi-tenant or multi-service zones, novel-vulnerability research, or large-codebase taint analysis from request handler to data store), callers may override to `model: opus` with `effort: xhigh`. On **Opus 4.8** the default effort is already `high`; `xhigh` adds thinking budget above it for long-chain reasoning. Note: `xhigh` is honored **only on Opus** — Sonnet silently falls back to `high`, so raising effort without changing the model is a no-op. See `skills/_shared/model-selection.md`.
+For **deep threat modeling** (data-flow audits across service/trust boundaries, attack-tree construction over multi-tenant or multi-service zones, novel-vulnerability research, or large-codebase taint analysis from request handler to data store), callers may override to `model: opus` with `effort: xhigh`. See `skills/_shared/model-selection.md`.
 
 ## Capabilities
 

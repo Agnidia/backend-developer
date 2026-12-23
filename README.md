@@ -1,8 +1,8 @@
 # Backend Developer Plugin
 
-Claude Code plugin for **web/service back-end** development in **Node.js/TypeScript**, **Go**, **JVM (Spring Boot / Kotlin)**, and **Python web (FastAPI/Django/Flask)** — plus **Ruby/PHP/.NET** — with cross-cutting **API design (REST/GraphQL/gRPC)**, **databases/ORM/migrations**, and **event-driven / CQRS / event-sourcing** architecture. Collaborates with the corpflow plugin v4.0.13 for full 11-stage workflow orchestration (PL→AR→TL→DV→**DR**→SR→QA→DC→RE→FN→ST) including the handoff-protocol (planning-N.md, state.json ledger, frontmatter schema). Service and API work defaults to `requires_screenshots: false`; when an evidence gate demands proof, agents attach `cli-fallback` terminal transcripts (curl/httpie request/response, test output, k6 load reports, migration logs) instead of screenshots.
+Claude Code plugin for **web/service back-end** development in **Node.js/TypeScript**, **Go**, **JVM (Spring Boot / Kotlin)**, and **Python web (FastAPI/Django/Flask)** — plus **Ruby/PHP/.NET** — with cross-cutting **API design (REST/GraphQL/gRPC)**, **databases/ORM/migrations**, and **event-driven / CQRS / event-sourcing** architecture. Collaborates with the corpflow plugin v4.2.1 for full 11-stage workflow orchestration (PL→AR→TL→DV→**DR**→SR→QA→DC→RE→FN→ST) including the handoff-protocol (planning-N.md, state.json ledger, frontmatter schema). Service and API work defaults to `requires_screenshots: false`; when an evidence gate demands proof, agents attach `cli-fallback` terminal transcripts (curl/httpie request/response, test output, k6 load reports, migration logs) instead of screenshots.
 
-**Version**: 1.5.0 | **claude-code min version**: "2.1.169"
+**Version**: 1.6.0 | **claude-code min version**: "2.1.357"
 
 ## Boundaries
 
@@ -58,7 +58,7 @@ The twelve-factor runtime contract is now enforced, not just implied. Config sou
 | `be-code-fixer` | haiku / medium | Minimal-diff remediation of review/security/perf findings. |
 | `be-dependency-manager` | haiku / low | Per-ecosystem manifests + lockfiles (npm/pnpm/yarn, go.mod, Maven/Gradle, Bundler, Composer, NuGet, uv), CVE/license audit, one-at-a-time upgrades with a build+test gate. |
 
-> `be-performance-engineer` and `be-security-auditor` are review-only by default; callers may override them to `opus` + `xhigh` for the hardest analyses (Opus 4.8 honors `xhigh`; Sonnet falls back to `high`, so the model must be raised too).
+> `be-performance-engineer` and `be-security-auditor` are review-only by default; callers may override them to `opus` + `xhigh` for the hardest analyses.
 
 ## Commands (18)
 

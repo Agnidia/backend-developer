@@ -1,7 +1,10 @@
 {
   "name": "backend-developer",
   "description": "Web/service back-end toolkit: Node/TS, Go, JVM (Spring), Python web (FastAPI/Django), plus REST/GraphQL/gRPC API design, databases/ORM/migrations, and event-driven architecture. Delegates Python/C/C++/Bash language depth to system-developer.",
-  "version": "1.5.0",
+  "version": "1.6.0",
+  "engines": {
+    "claude-code": ">=2.1.357"
+  },
   "author": {
     "name": "Agnidia",
     "email": "support@agnidia.com"

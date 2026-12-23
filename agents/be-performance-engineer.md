@@ -18,7 +18,7 @@ Inherits `_base/backend-agent.md` (Constraints, Tool Priority, Delegation Routin
 
 Default frontmatter: `model: sonnet`, `effort: high`. Sonnet suffices for standard load-test analysis, query-plan review, profiling-flamegraph triage, and pool/cache inspection.
 
-For **deep performance investigation** (cross-service latency-budget decomposition over distributed traces, capacity modeling under projected load, novel-bottleneck root-cause across async/queue boundaries, or large-codebase allocation-pressure analysis), callers may override to `model: opus` with `effort: xhigh`. On **Opus 4.8** the default effort is already `high`; `xhigh` adds thinking budget above it for long-chain reasoning. Note: `xhigh` is honored **only on Opus** — Sonnet silently falls back to `high`, so raising effort without changing the model is a no-op. See `skills/_shared/model-selection.md`.
+For **deep performance investigation** (cross-service latency-budget decomposition over distributed traces, capacity modeling under projected load, novel-bottleneck root-cause across async/queue boundaries, or large-codebase allocation-pressure analysis), callers may override to `model: opus` with `effort: xhigh`. See `skills/_shared/model-selection.md`.
 
 ## Capabilities
 

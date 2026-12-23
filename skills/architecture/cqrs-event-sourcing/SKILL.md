@@ -122,7 +122,7 @@ model. Different projections serve different queries from the same events.
 ```sql
 -- Projection updates a flat read table as events arrive (idempotent upsert by id)
 INSERT INTO account_balances (account_id, balance, as_of_version)
-VALUES ($1, $2, $3)
+VALUES (:account_id, :balance, :version)
 ON CONFLICT (account_id) DO UPDATE
 SET balance = EXCLUDED.balance, as_of_version = EXCLUDED.as_of_version
 WHERE account_balances.as_of_version < EXCLUDED.as_of_version; -- ignore stale/duplicate

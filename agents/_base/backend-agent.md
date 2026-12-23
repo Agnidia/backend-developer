@@ -13,6 +13,7 @@ Shared behavior for all stack-specific agents (Node.js/TypeScript, Go, JVM, Pyth
 - **Authorization is enforced server-side** on every handler — object-level and function-level checks live behind the API, never assumed from the client
 - **The process is stateless and disposable**: config that varies per deploy is read from environment variables (validated at boot, never from a checked-in per-environment file); nothing that must outlive a request is held in process memory or on local disk; the listen port comes from config; `SIGTERM` drains in-flight work before exit
 - **Single-command Bash invocations**: scoped `Bash(cmd:*)` permissions cannot match compound commands. Use `pnpm test`, `go test ./...`, `mvn test`, `uv run pytest`, `dotnet test` — never `cd X && ...` chains or `;`/`|`-joined command lines
+- A handle is not a result. In a background subagent a command moves to the background after 3 minutes. The call then returns a task ID with partial or empty output. Wait for the completion notice and read the full output before you report a pass, a failure or a test count. Never end your turn on a handle, and never start the same build again beside it.
 
 ## Mandatory Requirements (Always Enforce)
 
